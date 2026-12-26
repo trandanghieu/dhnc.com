@@ -18,3 +18,4 @@
 - **Infrastructure:** Triển khai các thành phần kỹ thuật như Database, Repository, Cache, Message Queue và External API.
 
 # Protect Level 1 - CircuitBreaker
+<img width="1512" height="955" alt="circuit-breaker-drawio" src="https://github.com/user-attachments/assets/3f97d99a-8bdc-4a23-8e02-d97f3ed62fa3" />
