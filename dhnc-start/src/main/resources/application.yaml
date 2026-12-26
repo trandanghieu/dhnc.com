@@ -3,6 +3,10 @@ server:
   forward-headers-strategy: ${SERVER_FORWARD_HEADERS_STRATEGY:framework}
   servlet:
     context-path: ${CONTEXT_PATH}
+  tomcat:
+    threads:
+      max: ${TOMCAT_MAX_THREADS:10}
+      min-spare: ${TOMCAT_MIN_SPARE_THREADS:10}
 
 spring:
   config:
@@ -129,3 +133,20 @@ logging:
     com.zaxxer.hikari: ${LOG_LEVEL_HIKARI}
     com.dhnc: ${LOG_LEVEL_APP:INFO}
 
+resilience4j:
+  circuitbreaker:
+    instances:
+      default:
+        slidingWindowSize: ${RESILIENCE4J_CB_SLIDING_WINDOW_SIZE:10}
+        minimumNumberOfCalls: ${RESILIENCE4J_CB_MINIMUM_NUMBER_OF_CALLS:5}
+        failureRateThreshold: ${RESILIENCE4J_CB_FAILURE_RATE_THRESHOLD:50}
+        waitDurationInOpenState: ${RESILIENCE4J_CB_WAIT_DURATION:10s}
+        permittedNumberOfCallsInHalfOpenState: ${RESILIENCE4J_CB_HALF_OPEN_CALLS:3}
+        automaticTransitionFromOpenToHalfOpenEnabled: ${RESILIENCE4J_CB_AUTO_TRANSITION:true}
+
+  ratelimiter:
+    instances:
+      default:
+        limitForPeriod: ${RESILIENCE4J_RL_LIMIT_FOR_PERIOD:10}
+        limitRefreshPeriod: ${RESILIENCE4J_RL_REFRESH_PERIOD:1s}
+        timeoutDuration: ${RESILIENCE4J_RL_TIMEOUT:0s}
